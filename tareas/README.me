@@ -1,0 +1,101 @@
+# Evaluación Práctica: Gestor de Tareas con Django
+
+Estudiante: Javier Ruiz Arismendi
+Institución: INACAP  
+Fecha: 02 de octubre de 2025
+
+**DETALLE**
+Explicación del Warning en el código
+Profesor, quiero comentar sobre unas líneas subrayadas que aparecen en el código en el archivo tarea_form.html:
+En la sección del JavaScript que carga los datos al editar una tarea (líneas 91-110 aproximadamente), VSC 
+muestra warnings de sintaxis. Esto ocurre porque el editor no reconoce correctamente 
+la mezcla de sintaxis de Django Template ({% %} y {{ }}) con JavaScript. 
+
+Los warnings son solo visuales del editor y no afectan el funcionamiento de la aplicación. 
+Es una limitación conocida cuando se mezclan lenguajes de template con JavaScript en el mismo archivo.
+
+
+## Descripción del Proyecto
+
+Aplicación web desarrollada en Django para gestionar tareas con operaciones CRUD completas. 
+Incluye Django Admin, vistas genéricas basadas en clases y Bootstrap 5 para el frontend.
+
+## Características
+
+- ✅ Modelo `Tarea` con validaciones
+- ✅ Django Admin personalizado con filtros y búsqueda
+- ✅ CRUD completo (Crear, Leer, Actualizar, Eliminar)
+- ✅ Interfaz moderna con Bootstrap 5
+- ✅ Filtros por estado (Vigente/No vigente)
+- ✅ Paginación de resultados
+- ✅ Responsive design
+
+## Tecnologías Utilizadas
+
+- Python 3.13
+- Django 5.2.5
+- Bootstrap 5.3
+- Bootstrap Icons
+- SQLite
+
+## Estructura del Proyecto
+
+evaluacion_tareas/
+├── evaluacion_tareas/      # Configuración del proyecto
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── tareas/                  # Aplicación principal
+│   ├── models.py           # Modelo Tarea
+│   ├── views.py            # Vistas genéricas
+│   ├── urls.py             # URLs de la app
+│   ├── admin.py            # Configuración admin
+│   ├── forms.py            # Formularios
+│   └── templates/          # Templates HTML
+│       └── tareas/
+│           ├── base.html
+│           ├── tarea_list.html
+│           ├── tarea_detail.html
+│           ├── tarea_form.html
+│           └── tarea_confirm_delete.html
+├── images/                  # Capturas de pantalla
+├── manage.py
+└── README.md
+
+## Instalación y Uso
+
+### 1. Clonar el repositorio
+```bash
+git clone https://github.com/JaviScript10/evaluacion_tareas.git
+cd evaluacion-tareas-django
+2. Crear entorno virtual
+bashpython -m venv venv
+source venv/bin/activate  # En Windows: venv\Scripts\activate
+3. Instalar dependencias
+bashpip install django
+4. Aplicar migraciones
+bashpython manage.py migrate
+5. Crear superusuario
+bashpython manage.py createsuperuser
+6. Ejecutar servidor
+bashpython manage.py runserver
+7. Acceder a la aplicación
+
+Aplicación: http://127.0.0.1:8000/
+Admin: http://127.0.0.1:8000/admin/
+
+Modelo de Datos
+Tarea
+
+titulo (CharField): Título de la tarea
+descripcion (TextField): Descripción detallada
+prioridad (IntegerField): 1=Alta, 2=Media, 3=Baja
+vigente (BooleanField): Estado de la tarea
+fecha_creacion (DateTimeField): Fecha de creación automática
+fecha_limite (DateField): Fecha límite opcional
+
+Capturas de Pantalla
+Las capturas de pantalla de la aplicación funcionando se encuentran en la carpeta images/.
+
+
+

@@ -1,0 +1,111 @@
+{% extends 'tareas/base.html' %}
+
+{% block title %}
+{% if object %}Editar{% else %}Nueva{% endif %} Tarea - TaskMaster Pro
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h4 class="mb-0" style="color: #ffffff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                    {% if object %}
+                    <i class="bi bi-pencil-square"></i> Editando: {{ object.titulo }}
+                    {% else %}
+                    <i class="bi bi-plus-circle"></i> Nueva Tarea
+                    {% endif %}
+                </h4>
+            </div>
+
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="id_titulo" class="form-label fw-bold">
+                            <i class="bi bi-card-heading"></i> Título de la Tarea
+                        </label>
+                        <input type="text" class="form-control" id="id_titulo" name="titulo"
+                            value="{{ form.titulo.value|default:'' }}" placeholder="Ej: Completar informe mensual"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_descripcion" class="form-label fw-bold">
+                            <i class="bi bi-card-text"></i> Descripción
+                        </label>
+                        <textarea class="form-control" id="id_descripcion" name="descripcion" rows="4"
+                            placeholder="Describe los detalles de la tarea..."
+                            required>{{ form.descripcion.value|default:'' }}</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="id_prioridad" class="form-label fw-bold">
+                                <i class="bi bi-flag-fill"></i> Prioridad
+                            </label>
+                            <select class="form-select" id="id_prioridad" name="prioridad" required>
+                                <option value="1">Alta</option>
+                                <option value="2">Media</option>
+                                <option value="3" selected>Baja</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="id_fecha_limite" class="form-label fw-bold">
+                                <i class="bi bi-calendar-event"></i> Fecha Límite
+                            </label>
+                            <input type="date" class="form-control" id="id_fecha_limite" name="fecha_limite" value="">
+                            <small class="form-text text-muted">Opcional</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="id_vigente" name="vigente" checked>
+                            <label class="form-check-label fw-bold" for="id_vigente">
+                                <i class="bi bi-check-circle"></i> Tarea Vigente
+                            </label>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-gradient">
+                            <i class="bi bi-check-lg"></i>
+                            {% if object %}Actualizar{% else %}Crear{% endif %}
+                        </button>
+                        <a href="{% url 'tareas:tarea_list' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cargar valores al editar
+    document.addEventListener('DOMContentLoaded', function () {
+        {% if object %}
+        // Cargar prioridad
+        const prioridad = "{{ object.prioridad }}";
+        document.getElementById('id_prioridad').value = prioridad;
+
+        // Cargar fecha límite
+        const fechaLimite = "{{ object.fecha_limite|date:'Y-m-d' }}";
+        if (fechaLimite && fechaLimite !== "None") {
+            document.getElementById('id_fecha_limite').value = fechaLimite;
+        }
+
+        // Cargar vigente
+        const vigente = {{ object.vigente| lower
+    }};
+    document.getElementById('id_vigente').checked = vigente;
+    {% endif %}
+});
+</script>
+{% endblock %}
